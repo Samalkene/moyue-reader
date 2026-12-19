@@ -1,0 +1,24 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# build output
+dist/
+build/electron/
+build/electron.zip
+*.blockmap
+
+# local test profiles and logs
+**/.chrome-*/
+*.log
+
+# operating-system files
+.DS_Store
+Thumbs.db
+
+# secrets and certificates
+.env
+.env.*
+*.pem
+*.pfx
+*.cer

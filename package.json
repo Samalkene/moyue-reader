@@ -1,0 +1,104 @@
+{
+  "name": "moyue-reader",
+  "productName": "墨阅",
+  "version": "1.1.0",
+  "description": "墨阅 · 本地 EPUB / MOBI / PDF 阅读器",
+  "main": "electron/main.js",
+  "author": "Moyue",
+  "license": "MIT",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Samalkene/moyue-reader.git"
+  },
+  "homepage": "https://github.com/Samalkene/moyue-reader",
+  "bugs": {
+    "url": "https://github.com/Samalkene/moyue-reader/issues"
+  },
+  "scripts": {
+    "dist": "electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.moyue.reader",
+    "productName": "墨阅",
+    "electronVersion": "38.0.0",
+    "electronDist": "build/electron",
+    "npmRebuild": false,
+    "artifactName": "MoyueReader-Setup-${version}.${ext}",
+    "asar": true,
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "electron/**/*",
+      "app/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "fileAssociations": [
+      {
+        "ext": "epub",
+        "name": "Moyue.EPUB",
+        "description": "EPUB 电子书",
+        "role": "Viewer",
+        "icon": "build/icon.ico"
+      },
+      {
+        "ext": "mobi",
+        "name": "Moyue.MOBI",
+        "description": "MOBI 电子书",
+        "role": "Viewer",
+        "icon": "build/icon.ico"
+      },
+      {
+        "ext": "azw",
+        "name": "Moyue.AZW",
+        "description": "AZW 电子书",
+        "role": "Viewer",
+        "icon": "build/icon.ico"
+      },
+      {
+        "ext": "azw3",
+        "name": "Moyue.AZW3",
+        "description": "AZW3 电子书",
+        "role": "Viewer",
+        "icon": "build/icon.ico"
+      },
+      {
+        "ext": "pdf",
+        "name": "Moyue.PDF",
+        "description": "PDF 文档",
+        "role": "Viewer",
+        "icon": "build/icon.ico"
+      }
+    ],
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "墨阅",
+      "uninstallDisplayName": "墨阅",
+      "include": "build/installer.nsh",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}

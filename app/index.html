@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: data:; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' blob:; img-src 'self' blob: data:; font-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob: data:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'self' blob:;">
+  <title>墨阅 · 标注版</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+  <svg class="icon-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.8c3.2-1.1 5.6-.5 8 1.2v14c-2.4-1.7-4.8-2.3-8-1.2v-14Z"/><path d="M20 4.8c-3.2-1.1-5.6-.5-8 1.2v14c2.4-1.7 4.8-2.3 8-1.2v-14Z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V21h-4v-.08A1.7 1.7 0 0 0 9 19.36a1.7 1.7 0 0 0-1.88.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.63 15a1.7 1.7 0 0 0-1.55-1.03H3v-4h.08A1.7 1.7 0 0 0 4.64 9a1.7 1.7 0 0 0-.34-1.88l-.06-.06 2.83-2.83.06.06A1.7 1.7 0 0 0 9 4.63a1.7 1.7 0 0 0 1.03-1.55V3h4v.08A1.7 1.7 0 0 0 15 4.64a1.7 1.7 0 0 0 1.88-.34l.06-.06 2.83 2.83-.06.06A1.7 1.7 0 0 0 19.37 9a1.7 1.7 0 0 0 1.55 1.03H21v4h-.08A1.7 1.7 0 0 0 19.4 15Z"/></symbol>
+    <symbol id="i-fullscreen" viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15.2A8.5 8.5 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2Z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></symbol>
+    <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M4 10V5h5"/><path d="M4.6 9a8 8 0 1 1 .4 7"/></symbol>
+    <symbol id="i-zoom-in" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4M11 8v6M8 11h6"/></symbol>
+    <symbol id="i-zoom-out" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4M8 11h6"/></symbol>
+    <symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><path d="M8 12h8"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12m-5-5 5 5 5-5"/><path d="M4 20h16"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4V4Z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3Z"/><path d="m18.5 16 .7 2.3 2.3.7-2.3.7-.7 2.3-.7-2.3-2.3-.7 2.3-.7.7-2.3Z"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="m4 20 4.2-1 10.9-11a2.1 2.1 0 0 0-3-3L5.2 16 4 20Z"/><path d="m14.5 6.5 3 3"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></symbol>
+  </svg>
+
+  <div id="app" class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark"><span>阅</span></div>
+        <div class="brand-text"><strong>墨阅</strong><small>MOYUE READER</small></div>
+      </div>
+      <nav class="side-nav" aria-label="主导航">
+        <button class="nav-item is-active" data-nav="library"><svg class="icon"><use href="#i-book"/></svg><span>书架</span></button>
+        <button class="nav-item" data-nav="recent"><svg class="icon"><use href="#i-clock"/></svg><span>最近阅读</span></button>
+        <button class="nav-item" data-nav="reviews"><svg class="icon"><use href="#i-pen"/></svg><span>书评</span></button>
+        <button class="nav-item" data-nav="about"><svg class="icon"><use href="#i-info"/></svg><span>关于</span></button>
+      </nav>
+      <div class="side-note">
+        <svg class="icon"><use href="#i-spark"/></svg>
+        <p>所有书籍只在你的设备上解析，<br>不会上传到任何服务器。</p>
+      </div>
+      <div class="side-foot">本地优先 · 分块读取</div>
+    </aside>
+
+    <main class="main" id="main">
+      <section id="library-view" class="view library-view">
+        <header class="library-head">
+          <button class="mobile-brand" id="mobile-menu-btn" aria-label="打开导航"><svg class="icon"><use href="#i-menu"/></svg><span>墨阅</span></button>
+          <div class="eyebrow">YOUR PRIVATE LIBRARY</div>
+          <h1>把书放在这里，<br><em>慢慢读。</em></h1>
+          <p class="head-sub">支持 EPUB · MOBI · PDF。二百兆以上的书也能打开，<br class="desktop-br">只在需要时读取那一页。</p>
+          <div class="head-actions">
+            <button class="btn btn-primary" id="open-btn"><svg class="icon"><use href="#i-plus"/></svg>打开书籍</button>
+            <button class="btn btn-quiet" id="head-import-btn"><svg class="icon"><use href="#i-upload"/></svg>拖拽导入</button>
+          </div>
+          <div class="head-meta"><span><b id="stat-count">0</b> 本藏书</span><span class="dot"></span><span><b id="stat-size">0 MB</b> 本地空间</span><span class="dot"></span><span>无需联网</span></div>
+        </header>
+
+        <section class="continue-card" id="continue-card" hidden>
+          <div class="continue-cover" id="continue-cover"></div>
+          <div class="continue-info">
+            <div class="kicker">CONTINUE READING</div>
+            <h2 id="continue-title">书名</h2>
+            <p id="continue-meta">上次读到 32%</p>
+            <div class="mini-progress"><span id="continue-progress"></span></div>
+          </div>
+          <button class="btn btn-ink" id="continue-btn">继续阅读<svg class="icon"><use href="#i-arrow-right"/></svg></button>
+        </section>
+
+        <div class="library-toolbar">
+          <div class="chips" id="format-filters" role="tablist" aria-label="格式筛选">
+            <button class="chip is-active" data-format="all">全部</button>
+            <button class="chip" data-format="epub">EPUB</button>
+            <button class="chip" data-format="mobi">MOBI</button>
+            <button class="chip" data-format="pdf">PDF</button>
+          </div>
+          <label class="library-search" for="library-search-input">
+            <svg class="icon"><use href="#i-search"/></svg>
+            <input id="library-search-input" type="text" placeholder="搜索书名或作者" autocomplete="off">
+          </label>
+        </div>
+
+        <div class="book-grid" id="book-grid"></div>
+
+        <div class="empty-state" id="empty-state">
+          <div class="empty-illustration">
+            <div class="empty-book back"></div><div class="empty-book mid"></div><div class="empty-book front"><span>墨</span></div>
+          </div>
+          <h2>书架还是空的</h2>
+          <p>把 EPUB、MOBI 或 PDF 拖到窗口里，<br>或者从电脑里选一本。</p>
+          <button class="btn btn-primary" id="empty-open-btn"><svg class="icon"><use href="#i-plus"/></svg>选择第一本书</button>
+          <small>文件不会被复制或上传，读取发生在本地。</small>
+        </div>
+
+        <footer class="library-foot">
+          <span>墨阅 · 在字里行间留一盏灯</span>
+          <span>EPUB / MOBI / PDF</span>
+        </footer>
+      </section>
+
+      <section id="reader-view" class="view reader-view" hidden data-mode="flow">
+        <header class="reader-bar" id="reader-bar">
+          <div class="reader-bar-left">
+            <button class="icon-btn" id="reader-back" title="返回书架 (Esc)" aria-label="返回书架"><svg class="icon"><use href="#i-arrow-left"/></svg></button>
+            <button class="icon-btn flow-only" id="toc-btn" title="目录 (T)" aria-label="目录"><svg class="icon"><use href="#i-list"/></svg></button>
+            <button class="icon-btn" id="notes-btn" title="标注与笔记 (N)" aria-label="标注与笔记"><svg class="icon"><use href="#i-bookmark"/></svg><span class="count-badge" id="notes-count">0</span></button>
+            <button class="icon-btn" id="review-btn" title="本书书评" aria-label="本书书评"><svg class="icon"><use href="#i-pen"/></svg><span class="count-badge" id="review-count" hidden>0</span></button>
+          </div>
+          <div class="reader-heading">
+            <span class="reader-doc-title" id="reader-doc-title">书名</span>
+            <span class="reader-chapter" id="reader-chapter">第一章</span>
+          </div>
+          <div class="reader-bar-right">
+            <button class="icon-btn" id="search-btn" title="搜索 (Ctrl+F)" aria-label="搜索"><svg class="icon"><use href="#i-search"/></svg></button>
+            <button class="icon-btn pdf-only" id="pdf-outline-btn" title="文档大纲" aria-label="文档大纲"><svg class="icon"><use href="#i-list"/></svg></button>
+            <button class="icon-btn pdf-only" id="pdf-zoom-out" title="缩小" aria-label="缩小"><svg class="icon"><use href="#i-zoom-out"/></svg></button>
+            <button class="icon-btn pdf-only" id="pdf-zoom-in" title="放大" aria-label="放大"><svg class="icon"><use href="#i-zoom-in"/></svg></button>
+            <button class="icon-btn pdf-only" id="pdf-fit" title="适合宽度" aria-label="适合宽度"><svg class="icon"><use href="#i-fit"/></svg></button>
+            <button class="icon-btn pdf-only" id="pdf-rotate" title="旋转" aria-label="旋转"><svg class="icon"><use href="#i-rotate"/></svg></button>
+            <button class="icon-btn flow-only" id="settings-btn" title="阅读设置 (S)" aria-label="阅读设置"><svg class="icon"><use href="#i-settings"/></svg></button>
+            <button class="icon-btn" id="fullscreen-btn" title="全屏 (F)" aria-label="全屏"><svg class="icon"><use href="#i-fullscreen"/></svg></button>
+          </div>
+        </header>
+
+        <div class="reader-stage" id="reader-stage"></div>
+
+        <div class="reader-loading" id="reader-loading">
+          <div class="loader-ring"></div>
+          <p id="reader-loading-text">正在打开书籍…</p>
+          <span id="reader-loading-hint"></span>
+        </div>
+
+        <footer class="reader-foot" id="reader-foot">
+          <button class="icon-btn" id="prev-btn" title="上一页 (←)" aria-label="上一页"><svg class="icon"><use href="#i-chevron-left"/></svg></button>
+          <div class="progress-wrap">
+            <input class="progress-slider" id="progress-slider" type="range" min="0" max="1000" value="0" aria-label="阅读进度">
+            <div class="progress-meta"><span id="progress-label">0%</span><span class="progress-detail" id="progress-detail"></span></div>
+          </div>
+          <button class="icon-btn" id="next-btn" title="下一页 (→)" aria-label="下一页"><svg class="icon"><use href="#i-chevron-right"/></svg></button>
+        </footer>
+
+        <div class="drawer-backdrop" id="drawer-backdrop"></div>
+
+        <aside class="drawer drawer-left" id="toc-drawer" aria-label="目录">
+          <header class="drawer-head"><div><div class="kicker">CONTENTS</div><h2>目录</h2></div><button class="icon-btn" data-close-drawer aria-label="关闭"><svg class="icon"><use href="#i-x"/></svg></button></header>
+          <div class="toc-list" id="toc-list"></div>
+        </aside>
+
+        <aside class="drawer drawer-left" id="notes-drawer" aria-label="标注与笔记">
+          <header class="drawer-head"><div><div class="kicker">MARGINALIA</div><h2>标注与笔记</h2></div><button class="icon-btn" data-close-drawer aria-label="关闭"><svg class="icon"><use href="#i-x"/></svg></button></header>
+          <div class="annotation-actions">
+            <button type="button" class="annotation-action" id="export-annotations" title="导出当前书的标注为 JSON"><svg class="icon"><use href="#i-upload"/></svg>导出</button>
+            <button type="button" class="annotation-action" id="import-annotations" title="从 JSON 文件导入标注"><svg class="icon"><use href="#i-download"/></svg>导入</button>
+          </div>
+          <div class="annotation-list" id="annotation-list"></div>
+        </aside>
+
+        <aside class="drawer drawer-right" id="settings-drawer" aria-label="阅读设置">
+          <header class="drawer-head"><div><div class="kicker">APPEARANCE</div><h2>阅读设置</h2></div><button class="icon-btn" data-close-drawer aria-label="关闭"><svg class="icon"><use href="#i-x"/></svg></button></header>
+          <div class="settings-body">
+            <div class="setting-group">
+              <label class="setting-label">纸张</label>
+              <div class="theme-grid" id="theme-grid">
+                <button class="theme-swatch" data-theme="paper" title="纸张"><span class="swatch-dot" style="background:#fbf8f1;color:#2b2723">字</span><em>纸张</em></button>
+                <button class="theme-swatch" data-theme="sepia" title="羊皮纸"><span class="swatch-dot" style="background:#f3e7cf;color:#4a3b2a">字</span><em>羊皮纸</em></button>
+                <button class="theme-swatch" data-theme="green" title="护眼"><span class="swatch-dot" style="background:#e6eee1;color:#2c3a2e">字</span><em>护眼</em></button>
+                <button class="theme-swatch" data-theme="night" title="夜间"><span class="swatch-dot" style="background:#171a1c;color:#c9c3b6">字</span><em>夜间</em></button>
+              </div>
+            </div>
+            <div class="setting-group" data-flow-setting>
+              <label class="setting-label">翻页方式</label>
+              <div class="segmented" id="flow-seg">
+                <button data-flow="paginated" class="is-active">左右翻页</button>
+                <button data-flow="scrolled">上下滚动</button>
+              </div>
+            </div>
+            <div class="setting-group" data-flow-setting>
+              <label class="setting-label">字体</label>
+              <div class="segmented" id="font-seg">
+                <button data-font="serif" class="is-active">宋体</button>
+                <button data-font="sans">黑体</button>
+              </div>
+            </div>
+            <div class="setting-group" data-flow-setting>
+              <div class="setting-row"><label class="setting-label" for="font-size">字号</label><output id="font-size-val">19 px</output></div>
+              <input type="range" id="font-size" min="14" max="30" step="1" value="19">
+            </div>
+            <div class="setting-group" data-flow-setting>
+              <div class="setting-row"><label class="setting-label" for="line-height">行距</label><output id="line-height-val">1.75</output></div>
+              <input type="range" id="line-height" min="1.4" max="2.3" step="0.05" value="1.75">
+            </div>
+            <div class="setting-group" data-flow-setting>
+              <div class="setting-row"><label class="setting-label" for="page-margin">页边距</label><output id="page-margin-val">56 px</output></div>
+              <input type="range" id="page-margin" min="20" max="100" step="4" value="56">
+            </div>
+            <div class="setting-group" data-flow-setting>
+              <label class="setting-label">分栏</label>
+              <div class="segmented" id="column-seg">
+                <button data-columns="1" class="is-active">单栏</button>
+                <button data-columns="2">双栏</button>
+              </div>
+            </div>
+            <div class="setting-group setting-inline" data-flow-setting>
+              <label class="switch"><input type="checkbox" id="justify-toggle" checked><span></span>两端对齐</label>
+              <button class="text-btn" id="settings-reset">恢复默认</button>
+            </div>
+            <div class="setting-group setting-inline" data-flow-setting>
+              <label class="switch"><input type="checkbox" id="wheel-turn-toggle" checked><span></span>鼠标滚轮翻页</label>
+            </div>
+          </div>
+        </aside>
+
+        <div class="selection-toolbar" id="selection-toolbar" hidden>
+          <span class="st-caption">标注</span>
+          <div class="st-colors">
+            <button class="st-color" data-color="yellow" style="--c:#e8b93f" title="黄色 · 重点"></button>
+            <button class="st-color" data-color="green" style="--c:#6fae7f" title="绿色 · 灵感"></button>
+            <button class="st-color" data-color="blue" style="--c:#5b9bd5" title="蓝色 · 疑问"></button>
+            <button class="st-color" data-color="pink" style="--c:#d77a8a" title="粉色 · 喜欢"></button>
+            <button class="st-color" data-color="purple" style="--c:#9b86c9" title="紫色 · 其他"></button>
+          </div>
+          <button class="st-note" id="st-note"><svg class="icon"><use href="#i-bookmark"/></svg>笔记</button>
+          <button class="st-close" id="st-close" aria-label="取消"><svg class="icon"><use href="#i-x"/></svg></button>
+        </div>
+
+        <div class="annotation-popover" id="annotation-popover" hidden>
+          <header class="ap-head">
+            <span class="ap-dot" id="ap-dot"></span>
+            <strong id="ap-title">标注</strong>
+            <button class="icon-btn ap-close" id="ap-close" aria-label="关闭"><svg class="icon"><use href="#i-x"/></svg></button>
+          </header>
+          <blockquote id="ap-text"></blockquote>
+          <div class="ap-colors" id="ap-colors"></div>
+          <textarea id="ap-note" rows="4" placeholder="写下这一刻的想法…"></textarea>
+          <footer class="ap-foot">
+            <button class="text-btn ap-delete" id="ap-delete">删除标注</button>
+            <span id="ap-time"></span>
+            <button class="btn btn-primary ap-save" id="ap-save">保存</button>
+          </footer>
+        </div>
+
+        <div class="search-panel" id="search-panel" hidden>
+          <header class="search-head">
+            <div class="search-input-wrap"><svg class="icon"><use href="#i-search"/></svg><input id="search-input" type="text" placeholder="搜索全书内容…" autocomplete="off" spellcheck="false"><button class="icon-btn" id="search-close" aria-label="关闭"><svg class="icon"><use href="#i-x"/></svg></button></div>
+            <div class="search-status" id="search-status">输入关键词后按 Enter</div>
+          </header>
+          <div class="search-results" id="search-results"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <section class="reviews-overlay" id="reviews-overlay" hidden aria-label="书评">
+    <header class="reviews-bar">
+      <button class="icon-btn" id="reviews-back" title="返回" aria-label="返回"><svg class="icon"><use href="#i-arrow-left"/></svg></button>
+      <div class="reviews-heading"><div class="kicker">MARGINALIA</div><h2 id="reviews-heading">我的书评</h2></div>
+      <div class="reviews-bar-actions">
+        <button class="btn btn-quiet reviews-new" id="reviews-new" hidden><svg class="icon"><use href="#i-plus"/></svg>写新书评</button>
+        <button class="icon-btn" id="reviews-close" title="关闭" aria-label="关闭"><svg class="icon"><use href="#i-x"/></svg></button>
+      </div>
+    </header>
+    <div class="reviews-body" id="reviews-body"></div>
+  </section>
+
+  <input type="file" id="file-input" accept=".epub,.mobi,.pdf,application/epub+zip,application/pdf,application/x-mobipocket-ebook" multiple hidden>
+  <input type="file" id="annotation-import-input" accept=".json,application/json" hidden>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal" id="modal" hidden><div class="modal-card" role="dialog" aria-modal="true"><h2 id="modal-title"></h2><p id="modal-message"></p><div class="modal-actions" id="modal-actions"></div></div></div>
+  <div class="drop-overlay" id="drop-overlay"><div><svg class="icon"><use href="#i-upload"/></svg><strong>松开即可加入书架</strong><span>EPUB · MOBI · PDF</span></div></div>
+
+  <script type="module" src="assets/app.js"></script>
+</body>
+</html>
